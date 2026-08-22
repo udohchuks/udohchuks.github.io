@@ -1,13 +1,10 @@
 // ─────────────────────────────────────────────────────────────────
 // The plate.
 //
-// There is no photograph of me on this site yet, so this stands in
-// its place: the same field that runs behind the page, but seeded
-// deterministically from my name. Same seed, same picture, every
-// time — it is a portrait in the sense that it is only mine.
-//
-// To replace it with an actual photograph later, swap the <canvas>
-// in the markup for an <img> and delete this module.
+// A halo for the portrait: the same field that runs behind the page,
+// seeded deterministically from my name. Same seed, same picture,
+// every time. The photograph covers the centre, so the streamlines
+// are seeded into the visible ring around it.
 // ─────────────────────────────────────────────────────────────────
 
 const NAME = 'Chukwuemeka Samuel Udoh';
@@ -89,7 +86,8 @@ export class Plate {
     this.streams = [];
     for (let i = 0; i < n; i++) {
       const a = rand() * Math.PI * 2;
-      const rr = Math.sqrt(rand()) * 0.48;
+      // the photograph covers the middle, so the flow lives in the ring
+      const rr = 0.315 + rand() * 0.185;
       const r = rand();
       this.streams.push({
         x: 0.5 + Math.cos(a) * rr,

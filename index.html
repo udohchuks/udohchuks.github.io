@@ -135,9 +135,19 @@
 
         <div class="aside-col">
           <figure class="plate reveal">
-            <canvas id="plate" aria-hidden="true"></canvas>
+            <div class="plate-frame">
+              <canvas id="plate" aria-hidden="true"></canvas>
+              <picture>
+                <source type="image/webp"
+                        srcset="./portrait.webp 1x, ./portrait@2x.webp 2x" />
+                <img src="./portrait.jpg"
+                     srcset="./portrait.jpg 1x, ./portrait@2x.jpg 2x"
+                     width="440" height="440" loading="lazy" decoding="async"
+                     alt="Chukwuemeka Udoh" />
+              </picture>
+            </div>
             <figcaption class="mono">
-              Fig. 00 — no photograph yet. The field, seeded with my name.
+              Fig. 00 — me. The field is still running behind.
             </figcaption>
           </figure>
 
