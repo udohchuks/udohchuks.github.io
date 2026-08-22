@@ -189,13 +189,24 @@ main, .footer, #masthead { position: relative; z-index: 2; }
 
 .nav {
   display: flex;
-  gap: 1.6rem;
+  gap: 1.5rem;
+  /* the hero does not need a table of contents — the nav arrives on scroll */
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 450ms var(--swift), transform 550ms var(--spring);
+}
+
+#masthead.docked .nav {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 .nav a {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.005em;
   text-decoration: none;
   color: var(--paper-dim);
   position: relative;
@@ -220,14 +231,17 @@ main, .footer, #masthead { position: relative; z-index: 2; }
 .theme-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
   background: none;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.35rem 0.7rem 0.35rem 0.55rem;
+  border-radius: 50%;
+  padding: 0;
   color: var(--paper-dim);
   cursor: pointer;
   font: inherit;
+  flex: none;
   transition: border-color 300ms var(--swift), color 300ms var(--swift);
 }
 .theme-toggle:hover { border-color: var(--line-strong); color: var(--paper); }
@@ -241,7 +255,14 @@ main, .footer, #masthead { position: relative; z-index: 2; }
 }
 .theme-toggle:hover .theme-dot { transform: scale(1.25); }
 [data-theme="paper"] .theme-dot { background: var(--cyan); }
-.theme-label { font-size: 0.66rem; }
+.theme-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* ── layout ────────────────────────────────────────────────────── */
 .section {
@@ -280,8 +301,8 @@ main, .footer, #masthead { position: relative; z-index: 2; }
   min-height: 100svh;
   max-width: var(--measure);
   margin: 0 auto;
-  /* the bottom band belongs to the scroll cue — nothing else may sit there */
-  padding: 0 var(--gutter) clamp(5rem, 11vh, 7.5rem);
+  /* clear of the masthead above, and of the scroll cue below */
+  padding: clamp(6.5rem, 11vh, 8rem) var(--gutter) clamp(5rem, 11vh, 7.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
