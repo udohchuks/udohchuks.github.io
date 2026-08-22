@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────────
 // The plate.
 //
-// A halo for the portrait: the same field that runs behind the page,
-// seeded deterministically from my name. Same seed, same picture,
-// every time. The photograph covers the centre, so the streamlines
-// are seeded into the visible ring around it.
+// The field, drawn over the portrait and blended with `screen`, so
+// the streamlines light the photograph instead of covering it.
+// Seeded deterministically from my name: same seed, same picture,
+// every time.
 // ─────────────────────────────────────────────────────────────────
 
 const NAME = 'Chukwuemeka Samuel Udoh';
@@ -55,6 +55,8 @@ export class Plate {
     this.ctx = canvas.getContext('2d');
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.t = 0;
+    this.clock = 0;
+    this.last = 0;
     this.running = false;
     this.visible = false;
     this._frame = this._frame.bind(this);
@@ -77,25 +79,39 @@ export class Plate {
     this.canvas.width = Math.floor(r.width * this.dpr);
     this.canvas.height = Math.floor(r.width * this.dpr);
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+    // The overlay is lifted off his face: a soft hole punched through the
+    // streamlines so the flow reads at the edges and the portrait reads
+    // where it matters.
+    const S = this.size;
+    const g = this.ctx.createRadialGradient(
+      S * 0.5, S * 0.37, 0, S * 0.5, S * 0.37, S * 0.44);
+    g.addColorStop(0, 'rgba(0, 0, 0, 0.94)');
+    g.addColorStop(0.45, 'rgba(0, 0, 0, 0.72)');
+    g.addColorStop(0.78, 'rgba(0, 0, 0, 0.22)');
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    this.faceMask = g;
+
     this.seed();
   }
 
   seed() {
     const rand = mulberry32(seedFrom(NAME)());
-    const n = 190;
+    const n = 320;
     this.streams = [];
     for (let i = 0; i < n; i++) {
       const a = rand() * Math.PI * 2;
-      // the photograph covers the middle, so the flow lives in the ring
-      const rr = 0.315 + rand() * 0.185;
+      const rr = Math.sqrt(rand()) * 0.5;
       const r = rand();
       this.streams.push({
         x: 0.5 + Math.cos(a) * rr,
         y: 0.5 + Math.sin(a) * rr,
-        len: 18 + rand() * 46,
-        alpha: 0.1 + rand() * 0.42,
+        len: 22 + rand() * 54,
+        alpha: 0.1 + rand() * 0.32,
         colour: r < 0.14 ? '236, 230, 220' : r < 0.46 ? '79, 216, 255' : '255, 159, 69',
-        width: rand() < 0.14 ? 1.3 : 0.7,
+        width: rand() < 0.16 ? 1.5 : 0.85,
+        dash: [0.06 + rand() * 0.085, 0.1 + rand() * 0.12],
+        speed: 0.045 + rand() * 0.05,
         phase: rand() * 6.28
       });
     }
@@ -118,6 +134,8 @@ export class Plate {
       let y = s.y;
       ctx.strokeStyle = `rgba(${s.colour}, ${s.alpha.toFixed(3)})`;
       ctx.lineWidth = s.width;
+      ctx.setLineDash([s.dash[0] * S, s.dash[1] * S]);
+      ctx.lineDashOffset = -(this.clock * s.speed + s.phase * 0.05) * S;
       ctx.beginPath();
       ctx.moveTo(x * S, y * S);
       for (let k = 0; k < s.len; k++) {
@@ -129,9 +147,17 @@ export class Plate {
       }
       ctx.stroke();
     }
+    ctx.setLineDash([]);
+
+    if (this.faceMask) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = this.faceMask;
+      ctx.fillRect(0, 0, S, S);
+      ctx.globalCompositeOperation = 'source-over';
+    }
     ctx.restore();
 
-    ctx.strokeStyle = 'rgba(236, 230, 220, 0.16)';
+    ctx.strokeStyle = 'rgba(236, 230, 220, 0.1)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(S / 2, S / 2, S / 2 - 1, 0, Math.PI * 2);
@@ -141,6 +167,7 @@ export class Plate {
   start() {
     if (this.running) return;
     this.running = true;
+    this.last = 0;
     requestAnimationFrame(this._frame);
   }
 
@@ -148,9 +175,12 @@ export class Plate {
     this.running = false;
   }
 
-  _frame() {
+  _frame(now) {
     if (!this.running) return;
-    this.t += 0.0016;      // it breathes; it does not perform
+    const dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0.016;
+    this.last = now;
+    this.clock += dt;       // drives the travelling dashes
+    this.t += dt * 0.11;    // and the field itself keeps evolving underneath
     this.draw();
     requestAnimationFrame(this._frame);
   }
