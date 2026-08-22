@@ -21,6 +21,12 @@ export const PROJECTS = [
     desc:
       'A local-only platform for designing and building software through test-verified learning paths. Strict ESM monorepo, Vitest throughout, architectural invariants written down before the code.',
     tags: ['TypeScript', 'Monorepo', 'Vitest', 'Local-First'],
+    detail:
+      'The repo leads with three documents before any code — a requirements file '+
+      'of non-negotiable principles, an architecture file of invariants, and a '+
+      'build sequence. Strict ESM TypeScript across a Vitest-covered monorepo. '+
+      'The premise is that a learning path only counts if a test can verify you '+
+      'walked it.',
     url: GH('DeepDive')
   },
   {
@@ -30,6 +36,12 @@ export const PROJECTS = [
     desc:
       'A virtual try-on studio and digital catalogue for local merchants: customers scan their silhouette, simulate a fit, and order direct. Runs end to end with no API keys or external services.',
     tags: ['TypeScript', 'Node', 'Product'],
+    detail:
+      'A merchant-facing catalogue with a silhouette scan and a try-on simulation '+
+      'in front of it, so a customer can see a fit and order it directly. It runs '+
+      'end to end on a clean machine with no API keys and no external '+
+      'configuration — a deliberate constraint, because a demo nobody can run is '+
+      'not a demo.',
     url: GH('vendorlize')
   },
   {
@@ -39,6 +51,10 @@ export const PROJECTS = [
     desc:
       'The site and materials I built for a workshop on building, fine-tuning and running small language models entirely on your own machine.',
     tags: ['TypeScript', 'Workshop', 'Docs'],
+    detail:
+      'Written for people who assume running a language model requires a '+
+      'datacentre. The material walks from a base model to a fine-tune to '+
+      'inference on the laptop in front of them.',
     url: GH('Local-AI-workshop')
   },
 
@@ -59,6 +75,13 @@ export const PROJECTS = [
     desc:
       'An agent that learns latent dynamics from pixels and then plans entirely in imagination with the Cross-Entropy Method — continuous control without ever running the real system forward. Hafner et al., rebuilt from the paper.',
     tags: ['RSSM', 'CEM Planning', 'Continuous Control'],
+    detail:
+      'PlaNet learns a recurrent state space model from pixels — a deterministic '+
+      'path for memory and a stochastic one for uncertainty — then plans in that '+
+      'latent space with the Cross-Entropy Method, re-solving at every step and '+
+      'executing only the first action. No policy network, no value function: the '+
+      'planner is the controller. This is the paper behind the demo further down '+
+      'this page.',
     url: GH('Planet_world_model_paper')
   },
   {
@@ -68,6 +91,11 @@ export const PROJECTS = [
     desc:
       'Learning behaviours by backpropagating value gradients through an imagined trajectory — the successor to PlaNet, taken apart the same way. A controller that learned its own physics.',
     tags: ['Actor-Critic', 'Imagination', 'PyTorch'],
+    detail:
+      'Where PlaNet searches for actions at every step, Dreamer learns a policy '+
+      'by backpropagating analytic gradients of a learned value through '+
+      'trajectories imagined inside the model. It is the moment planning stops '+
+      'being a search and becomes something the network has internalised.',
     url: GH('Dreamer-V1---World-Model')
   },
 
@@ -79,6 +107,12 @@ export const PROJECTS = [
     desc:
       'The 2018 paper from first principles: a VAE for vision, an MDN-RNN for time, a CMA-ES controller small enough to read in one sitting.',
     tags: ['VAE', 'MDN-RNN', 'CMA-ES'],
+    detail:
+      'Three parts, deliberately small: a VAE that compresses each frame into a '+
+      'latent vector, an MDN-RNN that predicts the next latent, and a controller '+
+      'so tiny it can be evolved with CMA-ES rather than trained by gradients. '+
+      'The famous result is that the controller can be trained entirely inside '+
+      'the model — the agent learns to drive in its own dream.',
     url: GH('world_model')
   },
   {
@@ -88,6 +122,13 @@ export const PROJECTS = [
     desc:
       'JEPA applied to symbolic regression — tabular data encoded at IEEE-754 bit level, decoded into RPN formulas, constrained by unit dimensionality. Written as my Google Summer of Code proposal to ML4SCI.',
     tags: ['JEPA', 'Self-Supervised', 'PyTorch'],
+    detail:
+      'Symbolic regression asks for the equation behind the data, not just a fit. '+
+      'The idea here is to treat it as a representation problem: encode the '+
+      'numbers at IEEE-754 bit level, predict in embedding space the way JEPA '+
+      'does rather than reconstructing tokens, and decode into reverse Polish '+
+      'notation with unit dimensionality as a hard constraint on what counts as a '+
+      'valid formula.',
     url: GH('GSOC-LM-JEPA_for_Symbolic_Regression')
   },
   {
@@ -108,6 +149,12 @@ export const PROJECTS = [
     desc:
       'The Vision Transformer rebuilt and modernised — 2D rotary embeddings, RMSNorm, SwiGLU feed-forward, scaled dot-product attention.',
     tags: ['Transformers', 'RoPE 2D', 'SDPA'],
+    detail:
+      'The 2020 architecture with six years of hindsight applied: 2D rotary '+
+      'position embeddings instead of learned ones, RMSNorm instead of LayerNorm, '+
+      'a SwiGLU feed-forward block, and scaled dot-product attention. Rebuilding '+
+      'it this way makes it obvious which parts of a transformer are load-bearing '+
+      'and which are historical accident.',
     url: GH('Modern_VIT_implentation')
   },
   {
@@ -117,6 +164,11 @@ export const PROJECTS = [
     desc:
       'A faithful re-implementation in PyTorch: grouped-query attention, rotary embeddings, RMSNorm, SwiGLU, tokenizer wired end to end.',
     tags: ['GQA', 'RoPE', 'Architecture'],
+    detail:
+      'Small enough to hold in your head, complete enough to be real: '+
+      'grouped-query attention, rotary embeddings, RMSNorm, SwiGLU, and the '+
+      'tokenizer wired in. A 270M model is the right size to learn an '+
+      'architecture on, because nothing is hidden behind scale.',
     url: GH('LLM_FROM_SCRATCH_Gemma_3_270')
   },
   {
@@ -126,6 +178,11 @@ export const PROJECTS = [
     desc:
       'A pipeline end to end: LoRA fine-tune of LFM2.5-230M, weight merge, GGUF conversion, llama.cpp inference on a plain CPU. Small models, shipped to real hardware.',
     tags: ['LoRA', 'GGUF', 'llama.cpp'],
+    detail:
+      'The whole path from a base model to something a person can actually use: '+
+      'LoRA fine-tune, merge the adapter back into the weights, convert to GGUF, '+
+      'run it under llama.cpp on a CPU. Most of the difficulty in small-model '+
+      'work lives in those last three steps, not the training.',
     url: GH('essay_reviewer_locall_LM')
   },
 
@@ -137,6 +194,9 @@ export const PROJECTS = [
     desc:
       'The modeling and tooling layer for our iGEM team: computational biology pipelines and web tools that shorten the design–build–test cycle.',
     tags: ['Computational Biology', 'Python', 'Pipelines'],
+    detail:
+      'The software half of a wet-lab competition. Modelling and tooling that let '+
+      'the team reject a design before anyone spends a week building it.',
     url: GH('Igem2026SoftwareAndModeling')
   },
   {
@@ -146,6 +206,10 @@ export const PROJECTS = [
     desc:
       'A cell modelled in silico — genetic circuits and metabolism you can interrogate before anyone touches the wet lab.',
     tags: ['Simulation', 'Metabolism', 'Virtual Cell'],
+    detail:
+      'A whole-cell model is the ambitious end of computational biology: simulate '+
+      'the genetic circuits and metabolism accurately enough that an experiment '+
+      'can be run in software before it is run on a bench.',
     url: GH('Ecoli-VirtualCell')
   },
   {
@@ -155,6 +219,11 @@ export const PROJECTS = [
     desc:
       'Satellite, oceanographic and bathymetric data fused per transect, then handed to a physics-informed network that forecasts how a coastline retreats.',
     tags: ['PINN', 'Geospatial', 'Forecasting'],
+    detail:
+      'The data problem comes first — satellite imagery, oceanographic records '+
+      'and bathymetry fused into per-transect tables. A physics-informed network '+
+      'then has to respect the governing equations as well as the observations, '+
+      'which is what makes a forecast defensible where measurements are sparse.',
     url: GH('coastal_pinn_research')
   }
 ];

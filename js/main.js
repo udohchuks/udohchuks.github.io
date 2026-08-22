@@ -4,6 +4,9 @@
 
 import { CLUSTERS, PROJECTS, MILESTONES, LANG_COLORS } from './data.js';
 import { Field } from './field.js';
+import { Planner } from './planner.js';
+import { Plate } from './plate.js';
+import { openProject, initPalette } from './overlay.js';
 import {
   reduced,
   revealOnEnter,
@@ -54,20 +57,26 @@ const colorOf = id => (CLUSTERS.find(c => c.id === id) || {}).color || '#ff9f45'
 grid.innerHTML = PROJECTS.map((p, i) => {
   const c = colorOf(p.cluster);
   return `
-    <a class="card" href="${p.url}" target="_blank" rel="noopener"
-       data-cluster="${p.cluster}" style="--c:${c}">
-      <div class="card-top">
+    <button class="card" type="button" data-i="${i}"
+            data-cluster="${p.cluster}" style="--c:${c}">
+      <span class="card-top">
         <span class="card-badge">${esc(p.badge)}</span>
         <span class="card-no">${String(i + 1).padStart(2, '0')}</span>
-      </div>
+      </span>
       <h3 class="card-title">${esc(p.title)}</h3>
       <p class="card-desc">${esc(p.desc)}</p>
       <ul class="card-tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <span class="card-open">Open repository <span>↗</span></span>
-    </a>`;
+      <span class="card-open">Read more <span>&rarr;</span></span>
+    </button>`;
 }).join('');
 
 const cards = $$('.card');
+
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  openProject(PROJECTS[Number(card.dataset.i)], card);
+});
 
 // pointer-tracked glow: the card lights where you are looking
 if (!reduced) {
@@ -160,7 +169,13 @@ else field.start();
 
 window.addEventListener('load', () => {
   field.resize();
-  if (reduced) field.renderStatic();
+  planner.resize();
+  plate.resize();
+  if (reduced) {
+    field.renderStatic();
+    planner.renderStatic();
+    plate.draw();
+  }
 });
 
 let resizeTimer;
@@ -168,9 +183,40 @@ window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     field.resize();
-    if (reduced) field.renderStatic();
+    planner.resize();
+    plate.resize();
+    if (reduced) {
+      field.renderStatic();
+      planner.renderStatic();
+      plate.draw();
+    }
   }, 180);
 });
+
+/* ═══ the planner, and the plate ══════════════════════════════ */
+const plannerCanvas = $('#planner');
+const planner = new Planner(plannerCanvas);
+planner.resize();
+if (reduced) {
+  planner.stop();
+  planner.renderStatic();
+}
+
+const hud = $('#demo-hud');
+const stage = plannerCanvas.closest('.demo-stage');
+plannerCanvas.addEventListener('pointerdown', () => stage.classList.add('touched'));
+setInterval(() => {
+  if (planner.visible) hud.textContent = planner.hud;
+}, 400);
+
+const plate = new Plate($('#plate'));
+plate.resize();
+if (reduced) {
+  plate.stop();
+  plate.draw();
+}
+
+initPalette();
 
 /* ═══ scroll-linked chrome ════════════════════════════════════ */
 const masthead = $('#masthead');

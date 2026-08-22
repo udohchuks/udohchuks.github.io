@@ -45,6 +45,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#approach">Approach</a>
       <a href="#work">Work</a>
+      <a href="#imagination">Imagination</a>
       <a href="#trajectory">Trajectory</a>
       <a href="#signal">Signal</a>
     </nav>
@@ -132,7 +133,15 @@
           </p>
         </div>
 
-        <dl class="facts reveal">
+        <div class="aside-col">
+          <figure class="plate reveal">
+            <canvas id="plate" aria-hidden="true"></canvas>
+            <figcaption class="mono">
+              Fig. 00 — no photograph yet. The field, seeded with my name.
+            </figcaption>
+          </figure>
+
+        <dl class="facts">
           <div><dt class="mono">Engineering</dt><dd>TypeScript · Python · C · PyTorch</dd></div>
           <div><dt class="mono">Systems</dt><dd>Linux · monorepos · testing · CI</dd></div>
           <div><dt class="mono">Research</dt><dd>World models · representation learning · model-based RL</dd></div>
@@ -140,9 +149,23 @@
           <div><dt class="mono">Studying</dt><dd>BSc Mechatronics &middot; Ashesi University</dd></div>
           <div><dt class="mono">Open to</dt><dd>Research internships &amp; software roles</dd></div>
         </dl>
+        </div>
       </div>
     </section>
 
+
+    <!-- ─────────────────────────── POSITION ─────────────────────────── -->
+    <section class="position" id="position">
+      <p class="mono position-kicker reveal">Position</p>
+      <blockquote class="position-quote reveal">
+        Most people are learning to <em>prompt</em> a model instead of learning the
+        thing itself. That is a bad trade: the understanding you skip is exactly the
+        understanding you need on the day the model is wrong.
+      </blockquote>
+      <p class="position-tail reveal">
+        So I build the thing. And I built DeepDive so other developers can too.
+      </p>
+    </section>
     <!-- ───────────────────────────── WORK ───────────────────────────── -->
     <section class="section" id="work">
       <h2 class="section-title">
@@ -159,10 +182,46 @@
       <div class="work-grid" id="work-grid"></div>
     </section>
 
+
+    <!-- ───────────────────────── IMAGINATION ────────────────────────── -->
+    <section class="section" id="imagination">
+      <h2 class="section-title">
+        <span class="mono index">03</span>
+        <span class="decode" data-decode="Imagination">Imagination</span>
+      </h2>
+      <p class="section-note reveal">
+        This is the planner from PlaNet, running here in your browser.
+        Drag inside the frame to move the goal.
+      </p>
+
+      <figure class="demo reveal">
+        <div class="demo-stage">
+          <canvas id="planner" aria-label="A planning agent searching for a route to a goal"
+                  role="img"></canvas>
+          <p class="demo-hint mono">drag to move the goal</p>
+        </div>
+        <div class="demo-legend mono">
+          <span><i class="k-sample"></i>imagined and discarded</span>
+          <span><i class="k-elite"></i>elites</span>
+          <span><i class="k-plan"></i>the committed plan</span>
+          <span id="demo-hud" class="demo-hud"></span>
+        </div>
+        <figcaption>
+          Every frame it samples 64 action sequences, rolls each one 22 steps forward
+          through a dynamics model, keeps the best 8, refits a Gaussian to them, and
+          repeats three times. Then it executes the first action and throws the rest
+          away. The faint lines are the futures it considered and rejected.
+          <strong>Honest caveat:</strong> the dynamics here are known — a damped double
+          integrator. In PlaNet they are a recurrent state space model learned from
+          pixels. The planner is identical; what it plans <em>through</em> is the part
+          that has to be learned.
+        </figcaption>
+      </figure>
+    </section>
     <!-- ─────────────────────────── TRAJECTORY ───────────────────────── -->
     <section class="section" id="trajectory">
       <h2 class="section-title">
-        <span class="mono index">03</span>
+        <span class="mono index">04</span>
         <span class="decode" data-decode="Trajectory">Trajectory</span>
       </h2>
       <p class="section-note reveal">Four years, top to bottom. The rail fills as you descend.</p>
@@ -176,7 +235,7 @@
     <!-- ──────────────────────────── SIGNAL ──────────────────────────── -->
     <section class="section" id="signal">
       <h2 class="section-title">
-        <span class="mono index">04</span>
+        <span class="mono index">05</span>
         <span class="decode" data-decode="Signal">Signal</span>
       </h2>
       <p class="section-note reveal">
@@ -219,6 +278,9 @@
 
   <footer class="footer">
     <span class="mono">© <span id="year">2026</span> Chukwuemeka Samuel Udoh</span>
+    <button class="mono footer-note palette-cue" data-palette type="button">
+      Press <kbd>⌘K</kbd> to jump anywhere
+    </button>
     <span class="mono footer-note">Built by hand · no framework</span>
   </footer>
 
